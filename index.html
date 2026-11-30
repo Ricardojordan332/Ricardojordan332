@@ -1,0 +1,53 @@
+
+<html>
+<head>
+    <title>Sesame Street</title>
+    <link href="styles.css" type="text/css" rel="stylesheet">
+</head>
+
+<body>
+
+    <h1>Sesame Street</h1>
+
+    <div id="middle">
+        <img src="sesame.jpg" class="carousel">
+    </div>
+
+    <p>
+        <a href="#" onclick="DoSomething()">
+            <img src="submit.png">
+        </a>
+    </p>
+
+    <script>
+        var count = 0;
+        var clicks = 0;
+
+        setInterval(function() { timer1() }, 3000);
+
+        function timer1() {
+            count = count + 1;
+
+            if (count == 5)
+                count = 1;
+
+            document.getElementById("middle").innerHTML =
+                "<img src='sesame" + count + ".jpg' class='carousel'>";
+        }
+
+        function DoSomething() {
+            clicks = clicks + 1;
+
+            if (clicks == 1) {
+                document.getElementById("middle").innerHTML =
+                    "<h1>NO</h1>";
+            } else {
+                document.getElementById("middle").innerHTML =
+                    "<h1>YES</h1>";
+                clicks = 0;
+            }
+        }
+    </script>
+
+</body>
+</html>
